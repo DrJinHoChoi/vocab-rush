@@ -202,17 +202,22 @@ console.log('✓ drchoistudio/og-card.png');
 // the card then, and bump ?v= on og:image so Kakao/Facebook fetch it again.
 // og-card.png   shared card for the other DataPD pages (studios, live-archive, stories, privacy, 404)
 // og-agent.png  home, /en/ and ai-agent.html: the home headline and the AI 에이전트 status
+// Typefaces: the site's own (Pretendard, IBM Plex Mono) when they are installed on the machine that runs this,
+// otherwise the Windows defaults the first cards were drawn with. The 2026-12-14 cards use Pretendard.
+const SANS = 'Pretendard, Malgun Gothic, sans-serif';
+const SANS_UI = 'Pretendard, Segoe UI, Malgun Gothic, sans-serif';
+const MONO = 'IBM Plex Mono, Consolas, monospace';
 const datapdOg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${PAPER}"/>
   <g transform="translate(96,76)">${datapdMark(72, { pad: 0.2 }).replace(/<\/?svg[^>]*>/g, '')}</g>
-  <text x="188" y="104" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="34" font-weight="800" letter-spacing="-1" fill="${INK}">DataPD</text>
-  <text x="188" y="136" font-family="Consolas, monospace" font-size="18" letter-spacing="3" fill="#5C5C58">AI AGENT · ORIGINAL DATA · LIVE ARCHIVE</text>
-  <text x="1104" y="132" text-anchor="end" font-family="Consolas, monospace" font-size="20" letter-spacing="1" fill="#5C5C58">www.datapd.ai</text>
-  <text x="90" y="318" font-family="Malgun Gothic, sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">셀프 사진관에</text>
-  <text x="90" y="430" font-family="Malgun Gothic, sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">큐레이터가 있다면?</text>
+  <text x="188" y="104" font-family="${SANS_UI}" font-size="34" font-weight="800" letter-spacing="-1" fill="${INK}">DataPD</text>
+  <text x="188" y="136" font-family="${MONO}" font-size="18" letter-spacing="3" fill="#5C5C58">AI AGENT · ORIGINAL DATA · LIVE ARCHIVE</text>
+  <text x="1104" y="132" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="1" fill="#5C5C58">www.datapd.ai</text>
+  <text x="90" y="318" font-family="${SANS}" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">셀프 사진관에</text>
+  <text x="90" y="430" font-family="${SANS}" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">큐레이터가 있다면?</text>
   <line x1="96" y1="526" x2="1104" y2="526" stroke="#D6D6CF" stroke-width="2"/>
   <circle cx="104" cy="563" r="7" fill="${RED}"/>
-  <text x="122" y="570" font-family="Malgun Gothic, sans-serif" font-size="20" fill="#5C5C58">AI 큐레이터 내부 시제품 · 원본 확인 도구 작동 중 · LIVE ARCHIVE(라이브 아카이브) 준비 중</text>
+  <text x="122" y="570" font-family="${SANS}" font-size="20" fill="#5C5C58">AI 큐레이터 서비스 중 · 원본 확인 도구 작동 중 · LIVE ARCHIVE(라이브 아카이브) 준비 중</text>
 </svg>`;
 writeFileSync(join(PUB, 'og-card.png'), await png(datapdOg));
 console.log('✓ og-card.png (DataPD)');
@@ -220,14 +225,14 @@ console.log('✓ og-card.png (DataPD)');
 const agentOg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${PAPER}"/>
   <g transform="translate(96,76)">${datapdMark(72, { pad: 0.2 }).replace(/<\/?svg[^>]*>/g, '')}</g>
-  <text x="188" y="104" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="34" font-weight="800" letter-spacing="-1" fill="${INK}">DataPD</text>
-  <text x="188" y="136" font-family="Consolas, monospace" font-size="18" letter-spacing="3" fill="#5C5C58">AI AGENT · ORIGINAL DATA · LIVE ARCHIVE</text>
-  <text x="1104" y="132" text-anchor="end" font-family="Consolas, monospace" font-size="20" letter-spacing="1" fill="#5C5C58">www.datapd.ai</text>
-  <text x="90" y="318" font-family="Malgun Gothic, sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">원본은 그대로 두고,</text>
-  <text x="90" y="430" font-family="Malgun Gothic, sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">AI 믹스로 하나 더.</text>
+  <text x="188" y="104" font-family="${SANS_UI}" font-size="34" font-weight="800" letter-spacing="-1" fill="${INK}">DataPD</text>
+  <text x="188" y="136" font-family="${MONO}" font-size="18" letter-spacing="3" fill="#5C5C58">AI AGENT · ORIGINAL DATA · LIVE ARCHIVE</text>
+  <text x="1104" y="132" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="1" fill="#5C5C58">www.datapd.ai</text>
+  <text x="90" y="318" font-family="${SANS}" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">복제는 무한하고,</text>
+  <text x="90" y="430" font-family="${SANS}" font-size="96" font-weight="800" letter-spacing="-2" fill="${INK}">원본은 하나입니다.</text>
   <line x1="96" y1="526" x2="1104" y2="526" stroke="#D6D6CF" stroke-width="2"/>
   <circle cx="104" cy="563" r="7" fill="${RED}"/>
-  <text x="122" y="570" font-family="Malgun Gothic, sans-serif" font-size="20" fill="#5C5C58">AI 큐레이터 내부 시제품 · AI 믹스 준비 중 · 원본 확인 도구 작동 중 · LIVE ARCHIVE 준비 중</text>
+  <text x="122" y="570" font-family="${SANS}" font-size="20" fill="#5C5C58">AI 큐레이터 서비스 중 · AI 믹스 준비 중 · 원본 확인 도구 작동 중 · LIVE ARCHIVE 준비 중</text>
 </svg>`;
 writeFileSync(join(PUB, 'og-agent.png'), await png(agentOg));
 console.log('✓ og-agent.png (DataPD AI 에이전트)');
